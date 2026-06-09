@@ -110,6 +110,21 @@ def format_time(seconds: float) -> str:
     return f"{h}:{m:02d}:{s:02d}"
 
 
+def format_duration(seconds: float) -> str:
+    """Format a duration as natural language, e.g. '3 minutes 41 seconds'."""
+    seconds = int(seconds)
+    h, rem = divmod(seconds, 3600)
+    m, s = divmod(rem, 60)
+    parts = []
+    if h:
+        parts.append(f"{h} hour{'s' if h != 1 else ''}")
+    if m:
+        parts.append(f"{m} minute{'s' if m != 1 else ''}")
+    if s or not parts:
+        parts.append(f"{s} second{'s' if s != 1 else ''}")
+    return " ".join(parts)
+
+
 def main() -> None:
     if not API_KEY_1 or not API_KEY_2:
         print(
@@ -202,8 +217,8 @@ def main() -> None:
         cur2 = p2.get("currentTime", 0.0)
         dur = p1.get("duration") or p2.get("duration") or 0.0
 
-        ahead = name1 if ratio1 >= ratio2 else name2
-        diff = abs(ratio1 - ratio2) * 100
+        ahead = name1 if cur1 >= cur2 else name2
+        diff_s = abs(cur1 - cur2)
         chapters = chapters_map.get(item_id, [])
         ch1 = find_chapter(chapters, cur1)
         ch2 = find_chapter(chapters, cur2)
@@ -232,8 +247,8 @@ def main() -> None:
         )
         if dur:
             print(f"  {'Total duration':<{col}}  {format_time(dur)}")
-        if diff > 0.05:
-            print(f"  {ahead} is ahead by {diff:.1f}%")
+        if diff_s > 5:
+            print(f"  {ahead} is ahead by {format_duration(diff_s)}")
         else:
             print(f"  Neck and neck!")
         print()

@@ -10,7 +10,7 @@ DISCLAIMER: Totally vibecoded. I read through it, and it seems good enough to me
   ▶ alice   [████████████░░░░░░░░░░░░░░░░░░]   40.0%  (8:22:14)  ·  Chapter 12, 0:04:37 in chapter
   ⏸ bob     [██████████████████░░░░░░░░░░░░]   60.3%  (12:37:01)  ·  Epilogue, 0:00:12 in chapter
   Total duration  20:53:44
-  bob is ahead by 20.3%
+  bob is ahead by 4 hours 14 minutes 47 seconds
 ```
 
 ## How it works
